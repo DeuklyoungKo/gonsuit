@@ -84,7 +84,11 @@ export default function LabPage() {
                         <h3 className="text-xl font-bold group-hover:text-primary transition-colors line-clamp-2">
                           {post.title}
                         </h3>
-                        <p className="mt-3 text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                        {/* 게이트 73: 본문이 3줄로 잘리는데(실제 4줄) 잘린
+                            경계가 아래 날짜 줄과 간격 0px로 맞닿아 있었다.
+                            mt-auto는 남는 공간만 흡수하므로 내용이 길면 간격이
+                            사라진다. 줄어들지 않는 여백을 본문 쪽에 둔다. */}
+                        <p className="mt-3 mb-4 text-sm text-muted-foreground leading-relaxed line-clamp-3">
                           {post.description}
                         </p>
                         <div className="mt-auto pt-6 flex items-center justify-between">
