@@ -18,7 +18,9 @@ export default function Footer() {
             <span className="text-sm text-muted-foreground">Business Tech Partner</span>
           </div>
 
-          <nav className="flex gap-6 text-sm text-muted-foreground">
+          {/* 게이트 49b: 320px에서 4개 항목이 한 줄에 안 들어가 "개발 상품"이
+              "개발 / 상품"으로 쪼개졌다. 항목 단위로 줄바꿈하게 한다. */}
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {[
               { label: "개발 상품", href: "/#services" },
               { label: "Lab", href: "/lab" },
@@ -29,7 +31,7 @@ export default function Footer() {
                 key={item.label}
                 href={item.href}
                 onClick={() => trackMenuClick(`Footer — ${item.label}`)}
-                className="transition-colors hover:text-foreground"
+                className="whitespace-nowrap transition-colors hover:text-foreground"
               >
                 {item.label}
               </Link>
