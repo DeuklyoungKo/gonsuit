@@ -206,7 +206,7 @@ export default function GulsoriPage() {
         <section className="border-b border-border py-20">
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold tracking-tight">핵심 기능</h2>
+              <h2>핵심 기능</h2>
               <p className="mt-3 text-muted-foreground">
                 복잡한 기능은 뺐습니다. 꼭 필요한 것만 담았습니다.
               </p>
@@ -232,7 +232,7 @@ export default function GulsoriPage() {
         <section className="border-b border-border bg-[var(--color-paper-2)] py-20">
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold tracking-tight">이런 분께 딱 맞습니다</h2>
+              <h2>이런 분께 딱 맞습니다</h2>
             </div>
             <div className="grid gap-6 md:grid-cols-3">
               {targets.map((t) => (
@@ -255,7 +255,7 @@ export default function GulsoriPage() {
         <section className="border-b border-border py-20">
           <div className="mx-auto max-w-3xl px-6">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold tracking-tight">출시 로드맵</h2>
+              <h2>출시 로드맵</h2>
               <p className="mt-3 text-muted-foreground">단계별로 기능을 늘려갑니다</p>
             </div>
             <div className="space-y-6">
@@ -292,7 +292,7 @@ export default function GulsoriPage() {
         {/* ── CTA ──────────────────────────────────────── */}
         <section className="py-24">
           <div className="mx-auto max-w-2xl px-6 text-center">
-            <h2 className="text-3xl font-bold tracking-tight">지금 바로 글소리를 만나보세요</h2>
+            <h2>지금 바로 글소리를 만나보세요</h2>
             <p className="mt-4 text-muted-foreground">
               Google Play에서 무료로 다운로드하실 수 있습니다. 사용 후 소중한 리뷰도 남겨주세요.
             </p>

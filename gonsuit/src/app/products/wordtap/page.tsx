@@ -243,7 +243,7 @@ export default function WordTapPage() {
         <section className="border-b border-border py-20">
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold tracking-tight">핵심 기능</h2>
+              <h2>핵심 기능</h2>
               <p className="mt-3 text-muted-foreground">
                 번역이 아닌 학습을 위한 기능만 담았습니다
               </p>
@@ -269,7 +269,7 @@ export default function WordTapPage() {
         <section className="border-b border-border bg-[var(--color-paper-2)] py-20">
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold tracking-tight">이런 분께 딱 맞습니다</h2>
+              <h2>이런 분께 딱 맞습니다</h2>
               <p className="mt-3 text-muted-foreground">
                 빠른 번역이 아닌 진짜 영어 실력을 키우고 싶은 분
               </p>
@@ -295,7 +295,7 @@ export default function WordTapPage() {
         <section className="border-b border-border py-20">
           <div className="mx-auto max-w-3xl px-6">
             <div className="mb-10 text-center">
-              <h2 className="text-3xl font-bold tracking-tight">AI 해설, 무료로 사용하는 법</h2>
+              <h2>AI 해설, 무료로 사용하는 법</h2>
               <p className="mt-3 text-muted-foreground">카드 등록 없이 누구나 무료로 사용 가능합니다</p>
             </div>
             <div className="space-y-4">
@@ -321,7 +321,7 @@ export default function WordTapPage() {
         <section className="border-b border-border bg-[var(--color-paper-2)] py-20">
           <div className="mx-auto max-w-3xl px-6">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold tracking-tight">출시 로드맵</h2>
+              <h2>출시 로드맵</h2>
               <p className="mt-3 text-muted-foreground">단계별로 학습 기능을 늘려갑니다</p>
             </div>
             <div className="space-y-6">
@@ -373,7 +373,7 @@ export default function WordTapPage() {
         {/* ── CTA ──────────────────────────────────────── */}
         <section className="py-24">
           <div className="mx-auto max-w-2xl px-6 text-center">
-            <h2 className="text-3xl font-bold tracking-tight">지금 바로 WordTap을 만나보세요</h2>
+            <h2>지금 바로 WordTap을 만나보세요</h2>
             <p className="mt-4 text-muted-foreground">
               Google Play에서 무료로 다운로드하실 수 있습니다. 읽으면서 바로 이해하는 진짜 영어 학습을 경험해 보세요.
             </p>

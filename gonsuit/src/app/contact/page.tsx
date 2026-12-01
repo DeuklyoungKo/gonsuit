@@ -163,7 +163,7 @@ export default function ContactPage() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="hm-press hm-press-primary flex w-full items-center justify-center gap-2 px-8 py-4 text-base font-semibold disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+                        className="hm-press hm-press-primary flex w-full items-center justify-center gap-2 px-8 py-3 text-base font-semibold disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
                     >
                         {loading ? "전송 중..." : "문의하기"}
                         <Send className="h-4 w-4" />

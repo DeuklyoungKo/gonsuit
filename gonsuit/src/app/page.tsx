@@ -174,7 +174,7 @@ export default function Home() {
         <section id="services" className="border-b border-border py-20">
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold tracking-tight">고앤슈트 개발 상품</h2>
+              <h2>고앤슈트 개발 상품</h2>
               <p className="mt-3 text-muted-foreground">
                 비즈니스 가치를 극대화하는 최적화된 솔루션 라인업
               </p>
@@ -242,7 +242,7 @@ export default function Home() {
             <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-card border border-border text-foreground">
               <Mail className="h-6 w-6" />
             </div>
-            <h2 className="mt-8 text-4xl font-bold tracking-tight">
+            <h2 className="mt-8">
               함께 혁신을 만들어갈 파트너를 찾습니다
             </h2>
             <p className="mt-6 text-lg text-muted-foreground">
@@ -254,13 +254,13 @@ export default function Home() {
             <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="/contact"
-                className="hm-press hm-press-primary flex w-full items-center justify-center gap-2 px-8 py-4 text-base font-semibold sm:w-auto"
+                className="hm-press hm-press-primary flex w-full items-center justify-center gap-2 px-8 py-3 text-base font-semibold sm:w-auto"
               >
                 상담 신청하기
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <button
-                className="hm-press flex w-full items-center justify-center gap-2 px-8 py-4 text-base font-semibold sm:w-auto"
+                className="hm-press flex w-full items-center justify-center gap-2 px-8 py-3 text-base font-semibold sm:w-auto"
               >
                 고앤슈트 소개서 보기
               </button>

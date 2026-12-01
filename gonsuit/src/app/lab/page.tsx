@@ -105,7 +105,7 @@ export default function LabPage() {
         {/* Newsletter Section */}
         <section className="py-24 border-t border-border bg-[var(--color-board)] text-[var(--color-board-type)]">
           <div className="mx-auto max-w-4xl px-6 text-center">
-            <h2 className="text-3xl font-bold tracking-tight">기술 인사이트를 메일로 받아보세요</h2>
+            <h2>기술 인사이트를 메일로 받아보세요</h2>
             <p className="mt-4 text-[var(--color-paper-2)]">
               비정기적으로 발행되는 고앤슈트의 최신 기술 트렌드와 실험 결과를 가장 먼저 공유해 드립니다.
             </p>
