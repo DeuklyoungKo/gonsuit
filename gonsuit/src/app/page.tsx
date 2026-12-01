@@ -140,6 +140,7 @@ export default function Home() {
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="#services"
+                onClick={() => trackCtaClick("개발 상품 보기", "hero")}
                 className="hm-press hm-press-primary flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold"
               >
                 개발 상품 보기
@@ -147,6 +148,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/contact"
+                onClick={() => trackCtaClick("협업 문의하기", "hero")}
                 className="hm-press flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold"
               >
                 협업 문의하기
@@ -251,19 +253,20 @@ export default function Home() {
               전문 팀이 귀하의 비즈니스에 최적화된 기술 제안을 드립니다.
             </p>
 
-            <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            {/* '고앤슈트 소개서 보기' 버튼을 제거했다. onClick도 href도 없어
+                눌러도 아무 일이 없었고, 연결할 소개서 파일이 저장소에 없다.
+                게이트 19가 말하는 "primary 옆의 상투적인 두 번째 행동"이기도
+                했다. 소개서 PDF가 생기면 다시 넣는다 —
+                public/에 두고 Link + trackCtaClick("소개서 보기", "home-cta"). */}
+            <div className="mt-12 flex justify-center">
               <Link
                 href="/contact"
+                onClick={() => trackCtaClick("상담 신청하기", "home-cta")}
                 className="hm-press hm-press-primary flex w-full items-center justify-center gap-2 px-8 py-3 text-base font-semibold sm:w-auto"
               >
                 상담 신청하기
                 <ArrowRight className="h-5 w-5" />
               </Link>
-              <button
-                className="hm-press flex w-full items-center justify-center gap-2 px-8 py-3 text-base font-semibold sm:w-auto"
-              >
-                고앤슈트 소개서 보기
-              </button>
             </div>
 
             <p className="mt-8 text-sm text-muted-foreground">

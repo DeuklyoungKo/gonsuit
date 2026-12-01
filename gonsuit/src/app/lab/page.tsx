@@ -115,7 +115,15 @@ export default function LabPage() {
                 placeholder="name@email.com"
                 className="flex-1 bg-[var(--color-paper)] text-[var(--color-ink)] border border-[var(--color-rule)] rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-focus)]"
               />
-              <button className="hm-press hm-press-primary px-6 py-3 text-sm font-semibold border border-[var(--color-rule)]">
+              {/* ⚠️ 이 폼은 아직 아무 데도 전송되지 않는다 (action·onSubmit 없음).
+                  type="button"으로 두어 누를 때 페이지가 무의미하게 새로고침되는
+                  것만 막았다. 뉴스레터를 운영하기로 하면 엔드포인트를 붙이고,
+                  하지 않기로 하면 이 섹션을 걷어낸다 — 게이트 70 참조. */}
+              <button
+                type="button"
+                data-endpoint=""
+                className="hm-press hm-press-primary px-6 py-3 text-sm font-semibold border border-[var(--color-rule)]"
+              >
                 구독하기
               </button>
             </form>

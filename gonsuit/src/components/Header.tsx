@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Zap, Mail, Languages } from "lucide-react";
+import { Zap, Mail } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { trackMenuClick } from "@/lib/gtag";
 
@@ -42,10 +42,9 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <button className="hm-press hidden items-center gap-2 px-3 py-1.5 text-xs font-medium md:flex">
-            <Languages className="h-4 w-4" />
-            <span>KR / EN</span>
-          </button>
+          {/* 'KR / EN' 버튼을 제거했다. 핸들러가 없어 눌러도 아무 일이 없었고,
+              저장소에 다국어 설정(next-intl·locale 라우팅)이 전혀 없다.
+              다국어를 도입하면 그때 되살린다. */}
           <Link
             href="/contact"
             onClick={() => trackMenuClick("문의하기")}
