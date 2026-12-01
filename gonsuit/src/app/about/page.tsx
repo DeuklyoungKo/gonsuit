@@ -144,14 +144,22 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border">
+              {/* 게이트 81: 사진 위에 덮여 있던 그라디언트 오버레이를 걷어냈다.
+                  글자가 올라가지 않아 가독성용 스크림도 아니었고, 사진을
+                  30% 종이색으로 씻기만 했다.
+                  data-slot을 주면 base.css의 테마 사진 처리
+                  filter: saturate(.65) contrast(.97) sepia(.08) 가 걸린다
+                  (imagery.md § "The theme's treatment, on every photo"). */}
+              <div
+                data-slot="philosophy"
+                className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] border border-border"
+              >
                 <Image
                   src="/images/philosophy.png"
                   alt="고앤슈트 철학 — 실행과 최적화"
                   fill
                   className="object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-background/30 to-transparent" />
               </div>
             </div>
           </div>

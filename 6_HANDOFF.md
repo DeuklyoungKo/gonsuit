@@ -97,7 +97,7 @@ Get-NetTCPConnection -LocalPort 3000,3001,3002,3003,3004,3005 -State Listen | Fo
 2. **dev 서버 포트를 3000으로 가정하지 않는다.** `npm run dev`를 중단해도 자식 프로세스가 포트를 잡고 있어 다음 실행이 조용히 3001·3002…로 옮겨간다. **로그에서 실제 포트를 읽는다**
 3. **dev 서버가 떠 있는 상태에서 `npm run build`를 돌리지 않는다.** `.next`가 덮여 dev 서버의 CSS가 404가 된다. 빌드 전에 dev를 멈춘다
 4. **검사 전에 대상 라우트를 전부 `curl`로 한 번씩 연다.** Next dev는 요청이 와야 컴파일한다. 첫 캡처가 미완성 상태를 찍는다
-5. **`sloplint`는 import 여부를 보지 않고 디렉토리의 CSS를 스캔한다.** `gonsuit/src/app/base.css`는 **아직 import하지 않았는데** 그 안의 `prefers-reduced-motion` 때문에 게이트 27이 통과로 읽힌 적이 있다. 가짜 통과를 조심할 것
+5. **`sloplint`는 import 여부를 보지 않고 디렉토리의 CSS를 스캔한다.** 파일럿 당시 `base.css`를 import하지 않았는데도 그 안의 `prefers-reduced-motion` 때문에 게이트 27이 통과로 읽힌 적이 있다. 가짜 통과를 조심할 것. (2026-12-01 기준 `base.css`는 Phase 4에서 import됐다)
 6. **GA4 핸들러를 `sloplint --kept`가 지켜주지 않는다.** React `onClick`은 인라인 핸들러가 아니고, 공통 컴포넌트는 대상 경로 밖이다. `--before`가 `handlers: 0`으로 기록하면 그 말이다. **사람이 `grep`으로 확인해야 한다**
 
 ---
