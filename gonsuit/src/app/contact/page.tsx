@@ -105,7 +105,7 @@ export default function ContactPage() {
                                 name="name"
                                 required
                                 placeholder="홍길동 / 고앤슈트"
-                                className="w-full rounded-md border border-border bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)]"
+                                className="w-full rounded-md border border-[var(--color-muted)] bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)]"
                             />
                         </div>
                         <div className="space-y-2">
@@ -116,7 +116,7 @@ export default function ContactPage() {
                                 type="email"
                                 required
                                 placeholder="name@company.com"
-                                className="w-full rounded-md border border-border bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)]"
+                                className="w-full rounded-md border border-[var(--color-muted)] bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)]"
                             />
                         </div>
                     </div>
@@ -127,7 +127,7 @@ export default function ContactPage() {
                             id="category"
                             name="category"
                             required
-                            className="w-full rounded-md border border-border bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)] appearance-none"
+                            className="w-full rounded-md border border-[var(--color-muted)] bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)] appearance-none"
                         >
                             <option value="">항목을 선택해주세요</option>
                             <option value="saas">마이크로 SaaS 도입 문의</option>
@@ -144,7 +144,7 @@ export default function ContactPage() {
                             name="subject"
                             required
                             placeholder="문의 내용을 간략히 요약해주세요"
-                            className="w-full rounded-md border border-border bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)]"
+                            className="w-full rounded-md border border-[var(--color-muted)] bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)]"
                         />
                     </div>
 
@@ -156,7 +156,7 @@ export default function ContactPage() {
                             required
                             rows={6}
                             placeholder="구체적인 필요 사항이나 궁금하신 점을 입력해주세요"
-                            className="w-full rounded-md border border-border bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)] resize-none"
+                            className="w-full rounded-md border border-[var(--color-muted)] bg-card px-4 py-2.5 text-sm outline-none transition-colors focus:border-[var(--color-board)] focus:ring-2 focus:ring-[var(--color-focus)] resize-none"
                         />
                     </div>
 
