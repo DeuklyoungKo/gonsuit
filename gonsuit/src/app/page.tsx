@@ -6,7 +6,7 @@ import { trackProductClick, trackCtaClick } from "@/lib/gtag";
 import {
   ArrowRight,
   TrendingUp,
-  Globe,
+  Lightbulb,
   Mail,
   ChevronRight,
   Video,
@@ -107,19 +107,19 @@ export default function Home() {
         {/* ── Hero ───────────────────────────────────────── */}
         <section className="relative overflow-hidden border-b border-border bg-[var(--color-paper-2)]">
           <div className="relative mx-auto max-w-6xl px-6 py-24 text-center">
-            {/* 게이트 54: 전에는 제목을 announce하기만 하는 이브로우였다.
-                "실재하는 곳으로 가는 링크된 공지 하나"는 합법이므로 Lab으로
-                보낸다 — 공개 개발이 실제로 일어나는 자리다. 홈에서 /lab으로
-                가는 링크가 하나도 없던 문제도 같이 풀린다.
-                뒤에 붙어 있던 "· 마이크로 SaaS 허브"는 바로 아래 리드 문장이
-                이미 말하고 있어 뺐다(가운뎃점은 게이트 63 대상이기도 하다). */}
+            {/* 게이트 54: 원래 제목을 announce만 하던 이브로우 알약이었다.
+                "실재하는 곳으로 가는 링크"로 바꿔 Lab으로 보낸다. 홈 본문에
+                /lab 링크가 없던 문제도 함께 풀린다.
+                문구는 'Build in Public'이었으나 목적지와 맞지 않아 바꿨다 —
+                /lab은 스스로를 '기술 인사이트 블로그'라 하고 글 4편 중
+                개발기는 1편뿐이다. 목적지가 실제로 주는 것을 말한다. */}
             <Link
               href="/lab"
-              onClick={() => trackCtaClick("Build in Public", "hero")}
+              onClick={() => trackCtaClick("기술 인사이트 보기", "hero")}
               className="hm-link mb-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-muted)]"
             >
-              <Globe className="h-3.5 w-3.5" />
-              Build in Public
+              <Lightbulb className="h-3.5 w-3.5" />
+              기술 인사이트 보기
             </Link>
 
             <h1 className="mx-auto mt-6 max-w-3xl text-5xl font-bold leading-tight tracking-tight text-foreground md:text-6xl">
