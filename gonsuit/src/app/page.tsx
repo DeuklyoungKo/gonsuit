@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { trackProductClick } from "@/lib/gtag";
+import { trackProductClick, trackCtaClick } from "@/lib/gtag";
 import {
   ArrowRight,
   TrendingUp,
@@ -107,10 +107,20 @@ export default function Home() {
         {/* ── Hero ───────────────────────────────────────── */}
         <section className="relative overflow-hidden border-b border-border bg-[var(--color-paper-2)]">
           <div className="relative mx-auto max-w-6xl px-6 py-24 text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium text-foreground">
+            {/* 게이트 54: 전에는 제목을 announce하기만 하는 이브로우였다.
+                "실재하는 곳으로 가는 링크된 공지 하나"는 합법이므로 Lab으로
+                보낸다 — 공개 개발이 실제로 일어나는 자리다. 홈에서 /lab으로
+                가는 링크가 하나도 없던 문제도 같이 풀린다.
+                뒤에 붙어 있던 "· 마이크로 SaaS 허브"는 바로 아래 리드 문장이
+                이미 말하고 있어 뺐다(가운뎃점은 게이트 63 대상이기도 하다). */}
+            <Link
+              href="/lab"
+              onClick={() => trackCtaClick("Build in Public", "hero")}
+              className="hm-link mb-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-muted)]"
+            >
               <Globe className="h-3.5 w-3.5" />
-              Build in Public · 마이크로 SaaS 허브
-            </div>
+              Build in Public
+            </Link>
 
             <h1 className="mx-auto mt-6 max-w-3xl text-5xl font-bold leading-tight tracking-tight text-foreground md:text-6xl">
               상상을 현실로 만드는

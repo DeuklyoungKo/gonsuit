@@ -9,7 +9,6 @@ import {
   Zap,
   CheckCircle2,
   TrendingUp,
-  Code2,
 } from "lucide-react";
 import AboutCta from "@/components/AboutCta";
 
@@ -99,12 +98,11 @@ export default function AboutPage() {
             Coral의 종이 단계(paper → paper-2)로 깊이를 낸다. */}
         <section className="relative overflow-hidden border-b border-border bg-[var(--color-paper-2)] py-24 md:py-32">
           <div className="relative mx-auto max-w-4xl px-6 text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-[var(--radius-stock)] border border-border bg-[var(--color-cotton)] px-4 py-1.5 text-sm font-medium text-[var(--color-muted)]">
-              <Code2 className="h-3.5 w-3.5" />
-              About Go &amp; Suit
-            </div>
+            {/* 게이트 54: "About Go & Suit" 알약은 이브로우였다. 지우고 읽어도
+                잃는 게 없다 — 네비게이션의 About이 켜져 있고 URL이 /about이며
+                바로 아래 h1이 온다. 담긴 사실이 없어 옮길 것도 없다. */}
             {/* 게이트 2b: 그라디언트 텍스트 → 한 가지 잉크. 강조는 무게로. */}
-            <h1 className="mt-6 text-4xl leading-tight md:text-6xl">
+            <h1 className="text-4xl leading-tight md:text-6xl">
               상상을 기술로 현실화하는
               <br />
               비즈니스 가치 파트너
