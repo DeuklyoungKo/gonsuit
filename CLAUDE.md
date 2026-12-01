@@ -391,6 +391,9 @@ Vercel Hobby 플랜 + Private 레포에서 **커밋 작성자가 프로젝트 �
   - 정리: `Get-NetTCPConnection -LocalPort 3000..3009 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`
   - ⚠️ dev 서버가 떠 있는 상태에서 `npm run build`를 돌리면 `.next`가 덮여 dev의 CSS가 404가 된다. 빌드 전에 dev를 멈춘다
 - ⚠️ 배포가 차단되면 위 배경의 작성자 문제일 수 있다. Vercel 대시보드에서 확인한다.
+- ⚠️ **배포 확인을 `curl` 반복 호출로 하지 않는다** (2026-12-01에 당함). 프로덕션을 연속 요청하면 Vercel 봇 보호에 걸려 `403 + X-Vercel-Mitigated: challenge`가 돌아오고, 그 뒤로는 비브라우저 클라이언트가 전부 막힌다(`Retry-After: 30`). 실제 브라우저는 챌린지를 자동으로 통과하므로 방문자는 영향이 없지만, **AI는 그때부터 사이트를 읽지 못해 검증 자체가 불가능해진다.**
+  - 배포 완료 확인은 **Vercel API의 deployment state**로 한다 (`list_deployments` → `state: READY`). 사이트를 때리지 않는다.
+  - 내용 확인이 꼭 필요하면 **배포 후 한 번만** 요청한다.
 
 ### 커밋 메시지 형식
 ```
