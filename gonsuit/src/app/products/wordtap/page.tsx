@@ -4,6 +4,7 @@ import Image from "next/image";
 import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PlayStoreButton from "@/components/PlayStoreButton";
 import {
   ArrowLeft,
   BookOpen,
@@ -18,7 +19,6 @@ import {
   Mail,
   Smartphone,
   Zap,
-  Download,
   Briefcase,
   GraduationCap,
 } from "lucide-react";
@@ -199,15 +199,11 @@ export default function WordTapPage() {
                 </div>
 
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a
+                  <PlayStoreButton
                     href={PLAY_STORE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    appName="WordTap"
                     className="hm-press hm-press-primary flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold"
-                  >
-                    <Download className="h-4 w-4" />
-                    Google Play에서 다운로드
-                  </a>
+                  />
                   <Link
                     href="/contact"
                     className="hm-press flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold"
@@ -378,15 +374,11 @@ export default function WordTapPage() {
               Google Play에서 무료로 다운로드하실 수 있습니다. 읽으면서 바로 이해하는 진짜 영어 학습을 경험해 보세요.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a
+              <PlayStoreButton
                 href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                appName="WordTap"
                 className="hm-press hm-press-primary flex items-center justify-center gap-2 px-8 py-4 text-sm font-semibold"
-              >
-                <Download className="h-4 w-4" />
-                Google Play에서 다운로드
-              </a>
+              />
               <Link
                 href="/#services"
                 className="hm-press flex items-center justify-center gap-2 px-8 py-4 text-sm font-semibold"

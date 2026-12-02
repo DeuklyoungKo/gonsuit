@@ -19,7 +19,7 @@
 
 ## 현재 작업 상태 ⚠️ 세션 시작 시 먼저 확인
 
-> **최종 갱신: 2026-12-01**
+> **최종 갱신: 2026-12-02**
 >
 > 🔁 **다른 AI 계정·도구로 이어받는 중이라면 `6_HANDOFF.md`를 먼저 읽는다.**
 > 이 섹션은 **누적 로그가 아니라 스냅샷**이다. 항상 덮어쓰며, 지나간 이력은 남기지 않는다. (이력은 `git log` 참조)
@@ -31,8 +31,7 @@
 **다음 할 일**
 1. **글소리·WordTap Play Store 평점 발생 확인** → 발생 시 각 상세 페이지의 `aggregateRating` 주석 해제 후 실제 값 입력 (WordTap은 2026-10 출시 완료, `downloadUrl`/`installUrl` 반영됨)
 2. **Search Console 정리** (정규 호스트를 apex로 뒤집은 후속 작업) — 속성이 `www.gonsuit.com`이면 **도메인 속성**(`gonsuit.com`)으로 바꾸고 사이트맵(`https://gonsuit.com/sitemap.xml`) 재제출
-3. **WordTap Play Store 링크에 GA4 `external_link_click` 누락** (`products/wordtap/page.tsx:210`, `:393`) → GA4 규칙상 외부 링크는 추적 대상인데 빠져 있다
-4. **디자인 리뉴얼(Hallmark)** → `5_DESIGN_RENEWAL.md`. Phase 0~4 완료. 테마 **Coral**, 장르 `modern-minimal`, 본문 Pretendard, `copy: verbatim`, 다크모드 제거
+3. **디자인 리뉴얼(Hallmark)** → `5_DESIGN_RENEWAL.md`. Phase 0~4 완료. 테마 **Coral**, 장르 `modern-minimal`, 본문 Pretendard, `copy: verbatim`, 다크모드 제거
    - Coral 전역 승격 완료: `globals.css`의 `:root`로 토큰 승격, `base.css` import, 스탬프 적용 완료
    - `design.md` 시스템 잠금 완료
    - **Phase 4-1 `/products/wordtap` 완료** (restyle) — 이모지 30a 제거, 블러 구체 29 제거, 팔레트 클래스 74 제거, JSON-LD·링크·메타데이터 100% 보존
@@ -47,7 +46,7 @@
      - `/contact` 입력 필드 테두리 **1.43:1** (기준 3:1) → `--color-rule` → `--color-muted`로 교체, **6.63:1**. Coral § Controls의 "1px `--color-muted` border" 사양 그대로
      - 그 밖에 이브로우 2건(54), 버튼 높이 56px(39b), 섹션 제목(78), 모바일 푸터 줄바꿈(49b), 빈 그림(81), 죽은 컨트롤 3건 해결
    - ⚠️ **"0 FAIL"은 렌더 검사한 URL에 한해서만 참이다.** `--url`에 넣지 않은 페이지는 검사되지 않는다
-5. 신규 앱 추가 시 체크리스트: 상세 페이지 · 홈 카드(`page.tsx`) · `sitemap.ts` · `privacy/page.tsx` · 위 상품 표 **5곳 동시 갱신**
+4. 신규 앱 추가 시 체크리스트: 상세 페이지 · 홈 카드(`page.tsx`) · `sitemap.ts` · `privacy/page.tsx` · 위 상품 표 **5곳 동시 갱신**
 
 **최근 결정 사항**
 - `/resources`(PDF 가이드 판매) 폐기 → `/lab` 308 리다이렉트로 대체
