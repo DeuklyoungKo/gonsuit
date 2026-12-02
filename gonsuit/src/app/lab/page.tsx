@@ -105,34 +105,6 @@ export default function LabPage() {
             </div>
           </div>
         </section>
-
-        {/* Newsletter Section */}
-        <section className="py-24 border-t border-border bg-[var(--color-board)] text-[var(--color-board-type)]">
-          <div className="mx-auto max-w-4xl px-6 text-center">
-            <h2>기술 인사이트를 메일로 받아보세요</h2>
-            <p className="mt-4 text-[var(--color-paper-2)]">
-              비정기적으로 발행되는 고앤슈트의 최신 기술 트렌드와 실험 결과를 가장 먼저 공유해 드립니다.
-            </p>
-            <form className="mt-10 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="name@email.com"
-                className="flex-1 bg-[var(--color-paper)] text-[var(--color-ink)] border border-[var(--color-rule)] rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-focus)]"
-              />
-              {/* ⚠️ 이 폼은 아직 아무 데도 전송되지 않는다 (action·onSubmit 없음).
-                  type="button"으로 두어 누를 때 페이지가 무의미하게 새로고침되는
-                  것만 막았다. 뉴스레터를 운영하기로 하면 엔드포인트를 붙이고,
-                  하지 않기로 하면 이 섹션을 걷어낸다 — 게이트 70 참조. */}
-              <button
-                type="button"
-                data-endpoint=""
-                className="hm-press hm-press-primary px-6 py-3 text-sm font-semibold border border-[var(--color-rule)]"
-              >
-                구독하기
-              </button>
-            </form>
-          </div>
-        </section>
       </main>
 
       <Footer />
