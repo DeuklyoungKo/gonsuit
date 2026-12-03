@@ -26,7 +26,9 @@
 
 **사이트 상태**: 출시·운영 중 (1차 런칭 완료 — 상세 기록은 `2_PDP.md` 아카이브)
 
-**진행 중 작업**: 디자인 리뉴얼 (Hallmark) — Phase 0~4 전 페이지 확산 완료(테마 Coral, 토큰 전환, 다크모드 제거, 전 8개 페이지 + Header/Footer restyle 적용 완료, sloplint 0 FAIL / 0 WARN). Phase 5 마감 진행 중 → `5_DESIGN_RENEWAL.md`
+**진행 중 작업**: 디자인 리뉴얼 (Hallmark) — Phase 0~4 전 페이지 확산 완료(테마 Coral, 토큰 전환, 다크모드 제거, 전 8개 페이지 + Header/Footer restyle 적용 완료, sloplint **0 FAIL**). Phase 5 마감 완료 → `5_DESIGN_RENEWAL.md`
+>
+> ⚠️ 이전의 "0 WARN" 표기는 사실이 아니었다. `/lab`에 **WARN F20**(포스트 4편이 3열에서 3+1로 갈라짐)이 남아 있고, 글이 더 쌓이면 사라지는 콘텐츠 수량 문제라 **사유를 남기고 보류**했다 (§6 결정 기록)
 
 **다음 할 일**
 1. **글소리·WordTap Play Store 평점 발생 확인** → 발생 시 각 상세 페이지의 `aggregateRating` 주석 해제 후 실제 값 입력 (WordTap은 2026-10 출시 완료, `downloadUrl`/`installUrl` 반영됨)
