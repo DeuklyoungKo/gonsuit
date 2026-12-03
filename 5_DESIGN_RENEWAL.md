@@ -4,7 +4,11 @@
 > 기술 스택 · 디렉토리 구조 · 상품 현황 · GA4/SEO 규칙 · 커밋 규칙은 `CLAUDE.md`가 SSOT다. 여기서 반복하지 않는다.
 > 작업이 끝나면 상단에 완료 표기 후 **동결**한다. (문서 규약: `5_*.md` = 작업 단위 기록 문서)
 
-**작성 2026-11-26 · 상태: 계획 (미착수)**
+**작성 2026-11-26 · 상태: ✅ Phase 0~5 완료 · 동결 (2026-12-03)**
+
+> 8개 페이지 전부에 Coral 테마가 적용됐고 sloplint는 검사한 URL에서 0 FAIL이다.
+> 다만 **외부 도구로 해야 하는 검증 3건은 하지 않았다** — Phase 5 체크리스트와 §7에 어느 것인지 적어 뒀다.
+> 그 3건은 `CLAUDE.md`의 "다음 할 일"이 이어받는다. **이 문서는 더 갱신하지 않는다.**
 
 ---
 
@@ -176,9 +180,9 @@ Floor 게이트 **19(copy tells)** 가 금지하는 것 중에 **"em or en dashe
   - ⚠️ 실행 시 `PUPPETEER_EXECUTABLE_PATH`에 위 경로를 지정해야 한다
 - [x] **기준 스냅샷 확보** — `--render` 실행 시 `.hallmark/shots/`에 15장 자동 생성됨 (`/`·`/about`·`/products/wordtap` × 375 / 1280x800 / 1440x900 / 1440-full / 1920x1080). 루트 `.gitignore`에 `.hallmark/` 추가로 커밋 제외 처리
   - 남은 5개 페이지(`/contact`·`/lab`·`/lab/[slug]`·`/privacy`·`/products/gulsori`)는 확산 단계 진입 전에 같은 방식으로 추가 확보한다
-- [ ] **작업 브랜치 생성** → verify: `git branch --show-current`가 `design/hallmark-renewal`
-  - **Claude는 `git add`·`commit`·`push`를 하지 않는다** (CLAUDE.md 커밋 규칙). 브랜치 생성·커밋·푸시는 사람이 직접 한다
-  - Vercel 프리뷰 배포로 before/after를 비교한다. `main`에는 §7 완료 조건을 통과한 뒤에만 머지한다
+- [x] **작업 브랜치** — ⚠️ **계획과 다르게 갔다.** `design/hallmark-renewal`은 만들지 않았고 `main`에서 직접 작업했다 (2026-12-03 확인)
+  - **Claude가 `git add`·`commit`·`push`를 직접 한다** (2026-11-27 허가로 바뀜 — `CLAUDE.md` "Git 커밋 규칙"이 SSOT). 조건은 **푸시 전 `npm run build` 통과**이고, `main` 푸시는 곧바로 gonsuit.com 배포다
+  - 프리뷰에서 before/after를 비교하는 대신, **페이지 하나 = 커밋 하나**를 지켜 문제가 생긴 페이지만 되돌릴 수 있게 했다 (→ §5)
 - [ ] (선택) `TOGETHER_API_KEY` → comp 신호 활성화
 
 ```powershell
@@ -255,24 +259,45 @@ $env:PATH = [Environment]::GetEnvironmentVariable("PATH","Machine"); $env:PUPPET
 
 권장 순서 — 위험이 낮은 것부터, 가치가 큰 것을 마지막에:
 
-1. [x] `/products/wordtap` (JSON-LD 보존을 처음 검증. 출시예정이라 트래픽 영향 작음) — 완료 2026-11-27
-2. [x] `/products/gulsori` (운영중 — JSON-LD 평점 정책 주석 블록 보존 확인) — 완료 2026-11-27
-3. [x] `/lab`, `/lab/[slug]` — 완료 2026-11-27
-4. [x] `/contact` (`"use client"` + 폼 + Supabase/Resend 배선 — 필드 누락이 가장 치명적) — 완료 2026-11-27
-5. [x] `/privacy` (레이아웃만. 문구 diff가 0이어야 한다) — 완료 2026-11-27
-6. [x] `Header.tsx` / `Footer.tsx` (전 페이지 영향 — 개별 페이지가 끝난 뒤에) — 완료 2026-11-27
-7. [x] `/` 홈 (가장 가치가 크고 가장 위험하다. 마지막) — 완료 2026-11-27
+전부 `restyle` 깊이로 처리했다. 아래 "해결한 게이트"·"보존 확인"은 **`CLAUDE.md`에만 있던 기록을 2026-12-03에 이관한 것이다** — 완료된 작업 로그는 스냅샷 문서가 아니라 이 문서가 소유한다.
+
+| # | 대상 | 완료 | 해결한 게이트 | 보존 확인 |
+|---|---|---|---|---|
+| 1 | `/products/wordtap`<br>(JSON-LD 보존을 처음 검증) | 2026-11-27 | 이모지 30a, 블러 구체 29, 팔레트 클래스 74 | JSON-LD · 링크 · 메타데이터 |
+| 2 | `/products/gulsori`<br>(운영중) | 2026-11-27 | 이모지 30a, 블러 구체 29, 팔레트 클래스 74 | JSON-LD(**평점 주석 블록 포함**) · 메타데이터 |
+| 3 | `/lab`, `/lab/[slug]` | 2026-11-27 | transition-all 10a, eyebrow 54, tracked-caps 67 | Article JSON-LD |
+| 4 | `/contact`<br>(`"use client"` + 폼 배선 — 필드 누락이 가장 치명적) | 2026-11-27 | transition-all 10a, 글래스 헤더 29 | 폼 필드 5종 · GA4 `trackContactSubmit` |
+| 5 | `/privacy`<br>(레이아웃만) | 2026-11-27 | 가운뎃점 맞춤법 정리로 **63 오탐** 해소 | 법적 본문 (의미 보존 — §7 조건 5 참조) |
+| 6 | `Header.tsx` / `Footer.tsx`<br>(전 페이지 영향 — 마지막 직전) | 2026-11-27 | 글래스 헤더 29 → 솔리드 서피스, `.hm-press` 컨트롤 | 로고 타일 · GA4 메뉴 클릭 |
+| 7 | `/` 홈<br>(가장 가치가 크고 가장 위험하다) | 2026-11-27 | transition-all 10a, 그라디언트 텍스트 2b, 블러 구체 29 | GA4 `trackProductClick` |
+
+> ⚠️ 이 단계에서 "0 FAIL"이라고 적었던 것은 **렌더 검사한 3개 URL에 한해서만** 참이었다. Phase 5에서 8개 전부로 넓히자 Floor FAIL 2건이 더 나왔다. `--url`에 넣지 않은 페이지는 검사되지 않는다.
 
 ### Phase 5 — 마감
 
-- [ ] 전체 페이지 `npm run build` 통과
-- [ ] GA4 실시간 보고서에서 `menu_click` · `product_click` · `cta_click` · `contact_submit` 실제 수신 확인
+렌더 검사를 **8개 페이지 전부**로 넓히자 Floor FAIL 2건이 추가로 드러났다 (Phase 4의 "0 FAIL"은 검사한 3개 URL에 한해서만 참이었다).
+
+- `/lab` 카드 본문이 날짜 줄과 간격 0px로 맞닿음 (게이트 73) → 본문에 `mb-4`
+- `/contact` 입력 필드 테두리 **1.43:1** (기준 3:1) → `--color-rule`을 `--color-muted`로 교체해 **6.63:1**. Coral § Controls의 "1px `--color-muted` border" 사양 그대로
+- 그 밖에 이브로우 2건(54), 버튼 높이 56px(39b), 섹션 제목(78), 모바일 푸터 줄바꿈(49b), 빈 그림(81), 죽은 컨트롤 3건 해결
+
+**코드 쪽 — 완료**
+
+- [x] 전체 페이지 `npm run build` 통과 ✅ 2026-12-01
+- [x] `sitemap.xml` · `robots.txt` 정상 생성 확인 ✅ 2026-11-27 (사이트맵 11개 URL 전부 200)
+- [x] `CLAUDE.md` 갱신 — 현재 작업 상태 스냅샷 ✅
+- [x] 이 문서 상단에 ✅ 완료 표기 후 동결, §6에 결정 사항 기록 ✅ 2026-12-03
+- [x] `main` 배포 ✅ — 머지가 아니라 `main` 직접 푸시로 진행했다 (→ §2)
+
+**외부 도구·계정이 필요한 검증 — ⚠️ 하지 않았다 (사람 몫)**
+
+아래 3건은 Claude가 접근할 수 없는 곳에서 확인해야 한다. **못 했다는 사실 자체가 결과다.** 리뉴얼을 "검증까지 끝났다"고 읽지 않도록 체크하지 않고 남긴다. → `CLAUDE.md` "다음 할 일"이 이어받는다.
+
+- [ ] GA4 실시간 보고서에서 `menu_click` · `product_click` · `cta_click` · `external_link_click` · `contact_submit` 실제 수신 확인
+  - 코드 수준에서는 핸들러가 붙어 있고 브라우저에서 이벤트 발화까지 확인했다. 하지만 **GA4가 실제로 받았는지는 콘솔을 봐야 안다**
 - [ ] Google Rich Results Test로 JSON-LD 4건 검증
-- [ ] `sitemap.xml` · `robots.txt` 정상 생성 확인
 - [ ] 문의 폼 실제 발송 테스트 (Supabase 저장 + Resend 메일 수신)
-- [ ] `CLAUDE.md` 갱신 — 현재 작업 상태 스냅샷, 토큰 체계가 바뀌었다면 "기술 스택"·"코딩 컨벤션"도. **같은 커밋에 넣는다**
-- [ ] 이 문서 상단에 ✅ 완료 표기 후 동결, §6에 결정 사항 기록
-- [ ] 사람이 `main`에 머지 → Vercel 자동 배포
+  - Phase 4-4에서 폼 필드 5종과 `trackContactSubmit`이 보존된 것은 확인했으나, **끝까지 보내 본 적은 없다**
 
 ---
 
@@ -303,10 +328,11 @@ git diff -U0 -- "*.tsx" | Select-String "track|ld\+json|metadata|canonical"
 
 ## 5. 되돌리기
 
-- 작업은 `design/hallmark-renewal` 브랜치에서만. `main`은 항상 배포 가능한 상태로 둔다
-- 페이지 하나 = 커밋 하나 → 문제가 생긴 페이지만 `git revert`
+> ⚠️ **이 절의 계획 중 브랜치 부분은 실행되지 않았다.** `design/hallmark-renewal`은 만들지 않고 `main`에서 직접 작업했다(→ §2). 그래서 "브랜치 삭제"라는 안전장치는 **없다.** 되돌리기 수단은 커밋 단위 `git revert` 하나뿐이다.
+
+- **페이지 하나 = 커밋 하나**를 지켰다 → 문제가 생긴 페이지만 `git revert`. Phase 4 커밋 목록은 `git log --oneline --grep="Phase 4"`
 - Hallmark는 `.hallmark/log.json`에 빌드 이력을 남긴다. 어떤 테마로 무엇을 만들었는지는 여기서 확인
-- 최악의 경우: 브랜치 삭제. `main`에는 아무 영향이 없다
+- 리뉴얼 전체를 되돌리려면 Phase 4 커밋 전부를 역순으로 revert해야 한다. `main`에 이미 배포된 상태이므로 **되돌림도 곧바로 배포다**
 
 ---
 
@@ -345,13 +371,27 @@ git diff -U0 -- "*.tsx" | Select-String "track|ld\+json|metadata|canonical"
 
 ## 7. 완료 조건
 
-1. 8개 페이지 전부가 새 디자인으로 바뀌었고 `npm run build`가 통과한다
-2. GA4 이벤트 4종이 실제로 수신된다
-3. JSON-LD 4건이 Rich Results Test를 통과한다
-4. 모든 페이지의 metadata(canonical·OG·Twitter)가 보존됐다
-5. 본문 문구 diff가 0이다 (`privacy` 포함)
-6. `CLAUDE.md` 현재값이 갱신됐다
-7. 이 문서가 동결됐다
+최종 판정 (2026-12-03). **7개 중 4개 충족, 2개 미확인, 1개는 조건 자체가 현실과 달랐다.**
+
+| # | 조건 | 판정 |
+|---|---|---|
+| 1 | 8개 페이지 전부가 새 디자인으로 바뀌었고 `npm run build`가 통과한다 | ✅ |
+| 2 | GA4 이벤트 4종이 실제로 수신된다 | ⚠️ **미확인** — 코드·발화는 확인, GA4 수신은 콘솔을 봐야 안다 |
+| 3 | JSON-LD 4건이 Rich Results Test를 통과한다 | ⚠️ **미확인** |
+| 4 | 모든 페이지의 metadata(canonical·OG·Twitter)가 보존됐다 | ✅ Phase 4에서 페이지마다 확인 |
+| 5 | 본문 문구 diff가 0이다 (`privacy` 포함) | ⚠️ **조건이 틀렸다** — 아래 참조 |
+| 6 | `CLAUDE.md` 현재값이 갱신됐다 | ✅ |
+| 7 | 이 문서가 동결됐다 | ✅ 2026-12-03 |
+
+**조건 5에 대하여.** "문구 diff 0"은 *디자인 작업이 문구를 건드리지 않는다*는 뜻으로 세운 조건이고 그 취지는 지켰다. 하지만 **문구를 의도적으로 고친 커밋이 3건 있다.** 디자인 때문이 아니라 각각 별개의 이유가 있었고 전부 기록돼 있다.
+
+| 커밋 | 무엇 | 왜 |
+|---|---|---|
+| `9b88ebb` | `/privacy` 가운뎃점 맞춤법 정비 | 게이트 63 오탐 해소. 법적 본문의 **의미는 보존** |
+| `1143897` | 홈 히어로 링크 문구 교체 | 링크 문구가 목적지와 맞지 않았다 |
+| `110e160` | `/lab` 뉴스레터 섹션 제거 | 전송 안 되는 폼이었다 (게이트 70) → §6 |
+
+> 즉 **"diff 0"은 달성되지 않았고, 달성하지 않는 것이 맞았다.** 조건을 통과한 척 적지 않기 위해 남긴다.
 
 ---
 

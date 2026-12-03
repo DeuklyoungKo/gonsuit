@@ -25,28 +25,21 @@
 
 **사이트 상태**: 출시·운영 중 (1차 런칭 완료 — 상세 기록은 `2_PDP.md` 아카이브)
 
-**진행 중 작업**: 디자인 리뉴얼 (Hallmark) — Phase 0~4 전 페이지 확산 완료(테마 Coral, 토큰 전환, 다크모드 제거, 전 8개 페이지 + Header/Footer restyle 적용 완료, sloplint **0 FAIL**). Phase 5 마감 완료 → `5_DESIGN_RENEWAL.md`
+**진행 중 작업**: 없음 — 마지막 작업이던 디자인 리뉴얼(Hallmark)이 **Phase 0~5 완료 후 동결**됐다 (2026-12-03) → `5_DESIGN_RENEWAL.md`
 >
-> ⚠️ 이전의 "0 WARN" 표기는 사실이 아니었다. `/lab`에 **WARN F20**(포스트 4편이 3열에서 3+1로 갈라짐)이 남아 있고, 글이 더 쌓이면 사라지는 콘텐츠 수량 문제라 **사유를 남기고 보류**했다 (§6 결정 기록)
+> 결과값: 테마 **Coral**, 장르 `modern-minimal`, 본문 Pretendard, `copy: verbatim`, 다크모드 없음. 전 8개 페이지 + Header/Footer에 적용.
+>
+> ⚠️ **"0 FAIL"은 렌더 검사한 URL에 한해서만 참이다.** `--url`에 넣지 않은 페이지는 검사되지 않는다. `/lab`에 **WARN F20**(포스트 4편이 3열에서 3+1로 갈라짐)이 남아 있고, 글이 쌓이면 사라지는 콘텐츠 수량 문제라 **사유를 남기고 보류**했다.
+>
+> ⚠️ **외부 도구로 하는 검증 3건은 하지 않았다** → 아래 "다음 할 일" 3. 리뉴얼을 "검증까지 끝났다"고 읽지 않는다.
 
 **다음 할 일**
 1. **글소리·WordTap Play Store 평점 발생 확인** → 발생 시 각 상세 페이지의 `aggregateRating` 주석 해제 후 실제 값 입력 (WordTap은 2026-10 출시 완료, `downloadUrl`/`installUrl` 반영됨)
 2. **Search Console 정리** (정규 호스트를 apex로 뒤집은 후속 작업) — 속성이 `www.gonsuit.com`이면 **도메인 속성**(`gonsuit.com`)으로 바꾸고 사이트맵(`https://gonsuit.com/sitemap.xml`) 재제출
-3. **디자인 리뉴얼(Hallmark)** → `5_DESIGN_RENEWAL.md`. Phase 0~4 완료. 테마 **Coral**, 장르 `modern-minimal`, 본문 Pretendard, `copy: verbatim`, 다크모드 제거
-   - Coral 전역 승격 완료: `globals.css`의 `:root`로 토큰 승격, `base.css` import, 스탬프 적용 완료
-   - `design.md` 시스템 잠금 완료
-   - **Phase 4-1 `/products/wordtap` 완료** (restyle) — 이모지 30a 제거, 블러 구체 29 제거, 팔레트 클래스 74 제거, JSON-LD·링크·메타데이터 100% 보존
-   - **Phase 4-2 `/products/gulsori` 완료** (restyle) — 이모지 30a 제거, 블러 구체 29 제거, 팔레트 클래스 74 제거, JSON-LD(평점 주석 포함)·메타데이터 100% 보존
-   - **Phase 4-3 `/lab`, `/lab/[slug]` 완료** (restyle) — transition-all 10a 해결, eyebrow 54 제거, tracked-caps 67 해결, Article JSON-LD 보존
-   - **Phase 4-4 `/contact` 완료** (restyle) — transition-all 10a 해결, 글래스 헤더 29 제거, 폼 필드 5종 및 GA4 `trackContactSubmit` 100% 보존
-   - **Phase 4-5 `/privacy` 완료** (restyle) — 한국어 가운뎃점 맞춤법 정리로 게이트 63 오탐 해결, 토큰 적용, 법적 본문 100% 보존
-   - **Phase 4-6 `Header.tsx` / `Footer.tsx` 완료** (restyle) — 글래스 헤더 29 제거 및 솔리드 서피스 적용, .hm-press 컨트롤, 로고 타일 및 GA4 메뉴 클릭 100% 보존
-   - **Phase 4-7 `/` 홈 완료** (restyle) — transition-all 10a 해결, 그라디언트 텍스트 2b 해결, 블러 구체 29 제거, GA4 `trackProductClick` 100% 보존
-   - **Phase 5 마감 (2026-12-01)** — 렌더 검사를 **8개 페이지 전부**로 확대하자 Floor FAIL 2건이 추가로 드러났다. 이전의 "0 FAIL"은 **검사한 3개 페이지에 한해서만** 참이었다
-     - `/lab` 카드 본문이 날짜 줄과 간격 0px로 맞닿음 (게이트 73) → 본문에 `mb-4`
-     - `/contact` 입력 필드 테두리 **1.43:1** (기준 3:1) → `--color-rule` → `--color-muted`로 교체, **6.63:1**. Coral § Controls의 "1px `--color-muted` border" 사양 그대로
-     - 그 밖에 이브로우 2건(54), 버튼 높이 56px(39b), 섹션 제목(78), 모바일 푸터 줄바꿈(49b), 빈 그림(81), 죽은 컨트롤 3건 해결
-   - ⚠️ **"0 FAIL"은 렌더 검사한 URL에 한해서만 참이다.** `--url`에 넣지 않은 페이지는 검사되지 않는다
+3. **리뉴얼 후 외부 검증 3건** — 전부 Claude가 접근할 수 없는 곳이다. 상세는 `5_DESIGN_RENEWAL.md` Phase 5
+   - **GA4 실시간 보고서**에서 `menu_click` · `product_click` · `cta_click` · `external_link_click` · `contact_submit` 실제 수신 확인. 코드와 브라우저 발화는 확인했으나 **GA4가 받았는지는 콘솔을 봐야 안다**
+   - **Google Rich Results Test**로 JSON-LD 4건(`layout` · `lab/[slug]` · 상품 2개) 검증
+   - **문의 폼 끝까지 발송 테스트** (Supabase 저장 + `info@gonsuit.com` 메일 수신). 필드 보존은 확인했으나 실제로 보내 본 적은 없다
 4. 신규 앱 추가 시 체크리스트: 상세 페이지 · 홈 카드(`page.tsx`) · `sitemap.ts` · `privacy/page.tsx` · 위 상품 표 **5곳 동시 갱신**
 
 **최근 결정 사항**
