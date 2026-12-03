@@ -205,7 +205,7 @@ npx skills add nutlope/hallmark --agent claude-code
 **재실행 명령** (확산 단계에서 라우트를 바꿔 쓴다. ⚠️ **포트와 워밍업 주의 — §8-7을 먼저 읽는다**):
 
 ```powershell
-$env:PATH = [Environment]::GetEnvironmentVariable("PATH","Machine"); $env:PUPPETEER_EXECUTABLE_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"; node .claude\skills\hallmark\scripts\sloplint.mjs gonsuit\src --genre editorial --render --url http://localhost:3000/
+$env:PATH = [Environment]::GetEnvironmentVariable("PATH","Machine"); $env:PUPPETEER_EXECUTABLE_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"; node .claude\skills\hallmark\scripts\sloplint.mjs gonsuit\src --genre modern-minimal --render --url http://localhost:3000/
 ```
 
 ### Phase 2 — 방향 결정 ✅ §1 결정 완료 2026-11-27
