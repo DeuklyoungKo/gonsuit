@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -21,6 +22,13 @@ export default function PrivacyPage() {
         <div className="mb-12">
           <h1 className="text-3xl font-bold tracking-tight md:text-4xl">개인정보처리방침</h1>
           <p className="mt-4 text-muted-foreground">시행 일자: {lastUpdated}</p>
+          <p className="mt-4 text-muted-foreground">
+            모바일 게임 <strong className="text-foreground">Strange Forest Survival</strong>의 개인정보처리방침은{" "}
+            <Link href="/privacy/strange-forest" className="text-primary hover:underline">
+              별도 페이지
+            </Link>
+            에서 확인하실 수 있습니다.
+          </p>
         </div>
 
         <div className="prose prose-zinc max-w-none">
